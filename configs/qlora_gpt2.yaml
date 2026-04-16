@@ -1,0 +1,43 @@
+# ────────────────────────────────────────────────────────────────────
+# Net-GPT QLoRA Configuration — GPT-2
+# Reference: Tables 9-10, IEEE/ACM SEC 2023
+# ────────────────────────────────────────────────────────────────────
+
+model:
+  name: "gpt2"
+  type: "causal_lm"
+  parameters: "137M"
+
+quantization:
+  type: "nf4"
+  compute_dtype: "float16"
+  double_quant: true
+
+lora:
+  r: 32
+  alpha: 16
+  dropout: 0.1
+  target_modules:
+    - "c_attn"
+    - "c_proj"
+
+training:
+  batch_size: 16
+  gradient_accumulation_steps: 8
+  learning_rate: 2e-4
+  max_grad_norm: 0.3
+  warmup_ratio: 0.03
+  lr_scheduler_type: "constant"
+  logging_steps: 10
+  optimizer: "paged_adamw_32bit"
+  epochs: 1
+  max_seq_length: 512
+
+data:
+  train_path: "data/processed/train.json"
+  test_path: "data/processed/test.json"
+  dataset_sizes: [20000, 40000, 60000, 80000, 100000]
+
+hardware:
+  gpu: "ASUS GeForce RTX 4090"
+  fp16: true

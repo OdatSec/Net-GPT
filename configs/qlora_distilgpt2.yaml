@@ -1,0 +1,47 @@
+# ────────────────────────────────────────────────────────────────────
+# Net-GPT QLoRA Configuration — Distil-GPT-2
+# Reference: Tables 11-12, IEEE/ACM SEC 2023
+# Smallest model — optimal for ultra-fast edge deployment (47× faster)
+# ────────────────────────────────────────────────────────────────────
+
+model:
+  name: "distilgpt2"
+  type: "causal_lm"
+  parameters: "82M"
+
+quantization:
+  type: "nf4"
+  compute_dtype: "float16"
+  double_quant: true
+
+lora:
+  r: 32
+  alpha: 16
+  dropout: 0.1
+  target_modules:
+    - "c_attn"
+    - "c_proj"
+
+training:
+  batch_size: 32
+  gradient_accumulation_steps: 4
+  learning_rate: 2e-4
+  max_grad_norm: 0.3
+  warmup_ratio: 0.03
+  lr_scheduler_type: "constant"
+  logging_steps: 10
+  optimizer: "paged_adamw_32bit"
+  # Ablation: paper tests 1, 5, and 10 epochs for Distil-GPT-2
+  # Finding: increasing epochs does NOT improve accuracy (Section 5.3)
+  epochs: 1
+  max_seq_length: 512
+
+data:
+  train_path: "data/processed/train.json"
+  test_path: "data/processed/test.json"
+  # Ablation sizes for Distil-GPT-2: 20k, 50k, 100k
+  dataset_sizes: [20000, 50000, 100000]
+
+hardware:
+  gpu: "ASUS GeForce RTX 4090"
+  fp16: true

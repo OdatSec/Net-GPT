@@ -1,0 +1,55 @@
+# ─── Python ───────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# ─── Virtual Environments ─────────────────────────────────
+venv/
+.venv/
+env/
+.env
+
+# ─── IDEs & Editors ───────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# ─── Models & Checkpoints ────────────────────────────────
+models/
+*.bin
+*.safetensors
+*.gguf
+*.pt
+*.pth
+checkpoint-*/
+
+# ─── Data & Results (large files, user-supplied) ─────────
+data/raw/*.pcap
+data/raw/*.cap
+data/processed/*.json
+!data/processed/.gitkeep
+results/*.json
+results/*.csv
+
+# ─── Logs ─────────────────────────────────────────────────
+*.log
+logs/
+wandb/
+runs/
+
+# ─── Jupyter ──────────────────────────────────────────────
+.ipynb_checkpoints/
+
+# ─── OS ───────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini

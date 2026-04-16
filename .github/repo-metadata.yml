@@ -1,0 +1,14 @@
+name: Net-GPT
+description: "Net-GPT: A LLM-Empowered Man-in-the-Middle Chatbot for Unmanned Aerial Vehicle — Research artifact from IEEE/ACM SEC 2023"
+topics:
+  - llm
+  - cybersecurity
+  - uav
+  - man-in-the-middle
+  - qlora
+  - fine-tuning
+  - edge-computing
+  - network-security
+  - drone-security
+  - deep-learning
+  - research-paper
